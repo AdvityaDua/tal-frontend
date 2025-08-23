@@ -16,39 +16,39 @@ export default function Navbar({ sidebarOpen, setSidebarOpen }) {
   const pageTitle = currentItem?.label || "Dashboard"
 
   return (
-    <div className= "px-4 py-3 lg:px-6 lg:py-4">
+    <div className="admin-navbar">
       {/* Mobile Header with Breadcrumb */}
-      <div className="lg:hidden bg-white shadow-sm border-b px-4 py-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-2">
+      <div className="admin-mobile-header">
+        <div className="admin-mobile-header-content">
+          <div className="admin-mobile-nav-controls">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="p-2 hover:bg-gray-100 rounded-md transition-colors"
+              className="admin-menu-toggle"
             >
-              {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {sidebarOpen ? <X className="admin-menu-icon" /> : <Menu className="admin-menu-icon" />}
             </button>
-            <div className="flex items-center space-x-2 text-sm">
-              <span className="text-gray-500">Dashboard</span>
-              <span className="text-gray-400">/</span>
-              <span className="text-gray-900 font-medium">{currentItem?.label}</span>
+            <div className="admin-breadcrumb">
+              <span className="admin-breadcrumb-item">Dashboard</span>
+              <span className="admin-breadcrumb-separator">/</span>
+              <span className="admin-breadcrumb-current">{currentItem?.label}</span>
             </div>
           </div>
         </div>
       </div>
 
       {/* Desktop Header */}
-      <div className="hidden lg:block mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">{pageTitle}</h1>
-        <div className="flex items-center space-x-2 text-sm text-gray-600">
+      <div className="admin-desktop-header">
+        <h1 className="admin-desktop-title">{pageTitle}</h1>
+        <div className="admin-desktop-breadcrumb">
           <span>Dashboard</span>
           <span>/</span>
-          <span className="text-purple-600 font-medium">{currentItem?.label}</span>
+          <span className="admin-desktop-breadcrumb-current">{currentItem?.label}</span>
         </div>
       </div>
 
       {/* Mobile Title */}
-      <div className="lg:hidden mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">{pageTitle}</h1>
+      <div className="admin-mobile-title-section">
+        <h1 className="admin-mobile-title">{pageTitle}</h1>
       </div>
     </div>
   )

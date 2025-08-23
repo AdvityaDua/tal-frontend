@@ -1,0 +1,191 @@
+
+:root {
+  --gold: #ffd700;
+  --silver: #c0c0c0;
+  --bronze: #cd7f32;
+  --red: #ff4d4f;
+
+  --bg-color: #ffffff;
+  --card-bg: #ffffff;
+  --card-border: #e0e0e0;
+  --card-shadow: rgba(0, 0, 0, 0.05);
+  --text-dark: #212529;
+  --text-light: #212529;
+  --text-muted: #6c757d;
+  --accent-color: #4a90e2;
+  
+}
+
+
+.prizes-parent-section {
+  width: 100%;
+  padding: 5rem 1rem;
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(rgba(13, 110, 253, 0.1) 1px, transparent 1px),
+    radial-gradient(rgba(13, 110, 253, 0.1) 1px, var(--bg-color) 1px);
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  background: transparent ;
+}
+
+
+.prizes-section {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.prizes-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+  z-index: 5;
+}
+
+.prizes-title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 0.5rem;
+}
+
+.prizes-subtitle {
+  font-size: clamp(1rem, 3vw, 1.25rem);
+  color: var(--text-muted);
+  margin-bottom: 4rem;
+  font-weight: 500;
+}
+
+
+.prizes-single-row {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  margin-bottom: 4rem;
+  flex-wrap: wrap;
+}
+
+.prizes-single-row .prize-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  min-width: 250px;
+}
+
+.prize-card {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 8px 20px var(--card-shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-top: 5px solid;
+}
+
+.prize-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+}
+
+
+.prize-card--gold { border-color: var(--gold); }
+.prize-card--silver { border-color: var(--silver); }
+.prize-card--bronze { border-color: var(--bronze); }
+.prize-card--red { border-color: var(--red); }
+.prize-card-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.prize-card--gold .prize-card-icon { color: var(--gold); }
+.prize-card--silver .prize-card-icon { color: var(--silver); }
+.prize-card--bronze .prize-card-icon { color: var(--bronze); }
+.prize-card--red .prize-card-icon { color: var(--red); }
+
+.prize-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-light);
+  margin-bottom: 0.25rem;
+}
+
+.prize-card-count {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+}
+
+.prize-card-amount {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1.5rem;
+}
+
+
+.prize-card--gold .prize-card-amount { color: var(--gold); }
+.prize-card--silver .prize-card-amount { color: var(--silver); }
+.prize-card--bronze .prize-card-amount { color: var(--bronze); }
+.prize-card--red .prize-card-amount { color: var(--red); }
+
+
+.prize-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--card-border);
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+  margin: 1.5rem -2rem -2rem;
+}
+
+.prize-card-footer svg {
+  color: var(--accent-color);
+}
+
+
+
+
+
+
+
+.drone-icon-wrapper {
+  position: absolute;
+ 
+  z-index: 10;
+  pointer-events: none;
+  will-change: transform, top, left;
+  transition: opacity 0.5s ease;
+}
+
+.drone-icon {
+  color: var(--accent-color);
+  text-shadow: 0 0 10px rgba(74, 144, 226, 0.2);
+  transition: transform 0.1s linear;
+}
+
+
+@media (max-width: 768px) {
+  .prizes-single-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .prizes-single-row .prize-card {
+    max-width: 100%;
+    width: 100%;
+  }
+}

@@ -34,22 +34,15 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
   }
   return (
     <>
-      <div
-        className={`
-          fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg transform transition-transform duration-300 ease-in-out
-          lg:translate-x-0 lg:shadow-none lg:border-r lg:h-screen
-          ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-        `}
-      >
-        <div className="flex flex-col h-full">
-
-          <div className="p-6 border-b">
-            <h1 className="text-xl font-bold text-gray-900">
-              <span className="text-yellow-500">TDC</span> Dashboard
+      <div className={`sidebar ${sidebarOpen ? 'open' : ''} sidebar-desktop`}>
+        <div className="sidebar-content">
+          <div className="sidebar-header">
+            <h1 className="sidebar-title">
+              <span className="highlight">TDC</span> Dashboard
             </h1>
           </div>
 
-          <nav className="flex-1 p-4 space-y-2">
+          <nav className="sidebar-nav">
             {sidebarItems.map((item) => {
               const Icon = item.icon
 
@@ -59,16 +52,13 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                   to={item.href}
                   onClick={() => setSidebarOpen(false)}
                   className={({ isActive }) =>
-                    `w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors ${isActive
-                      ? "bg-gradient-to-r from-purple-100 to-blue-100 text-purple-700 border border-purple-200"
-                      : "text-gray-700 hover:bg-gray-100"
-                    }`
+                    `nav-item ${isActive ? 'active' : ''}`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <Icon className={`h-5 w-5 ${isActive ? "text-purple-600" : "text-gray-500"}`} />
-                      <span className={`font-medium ${isActive ? "text-purple-700" : ""}`}>{item.label}</span>
+                      <Icon className="nav-icon" />
+                      <span className="nav-label">{item.label}</span>
                     </>
                   )}
                 </NavLink>
@@ -76,19 +66,23 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
             })}
           </nav>
 
-          <div className="p-4 border-t space-y-4">
-            <button className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-left transition-colors text-gray-700 hover:bg-red-50 hover:text-red-600" disabled={isLoading} onClick={onLogout}>
-              <LogOut className="h-5 w-5 text-gray-500 hover:text-red-500" />
-              <span className="font-medium">{isLoading ? "Logging out..." : "Logout"}</span>
+          <div className="sidebar-footer">
+            <button 
+              className="logout-btn" 
+              disabled={isLoading} 
+              onClick={onLogout}
+            >
+              <LogOut className="logout-icon" />
+              <span className="nav-label">{isLoading ? "Logging out..." : "Logout"}</span>
             </button>
 
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center">
-                <span className="text-white text-sm font-semibold">{user?.name?.charAt(0)}</span>
+            <div className="user-info">
+              <div className="user-avatar">
+                <span className="user-avatar-text">{user?.name?.charAt(0)}</span>
               </div>
-              <div>
-                <p className="text-sm font-medium text-gray-900">{user?.name}</p>
-                <p className="text-xs text-gray-500">User</p>
+              <div className="user-details">
+                <p className="user-name">{user?.name}</p>
+                <p className="user-role">User</p>
               </div>
             </div>
           </div>
@@ -97,7 +91,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
 
       {/* Overlay for mobile */}
       {sidebarOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden" onClick={() => setSidebarOpen(false)} />
+        <div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />
       )}
     </>
   )

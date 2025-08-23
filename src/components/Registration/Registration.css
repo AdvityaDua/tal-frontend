@@ -1,0 +1,245 @@
+.registration-page-section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 6rem 1rem 3rem;
+  background-color: transparent;
+  background: transparent;
+  background-size: 40px 40px;
+  background-position: 0 0, 20px 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.registration-card {
+  width: 100%;
+  max-width: 600px;
+  background: #ffffff;
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.registration-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.registration-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #212529;
+}
+
+.registration-subtitle {
+  font-size: 1rem;
+  color: #495057;
+  margin-top: 0.5rem;
+}
+
+.registration-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-fieldset {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-fieldset legend {
+  padding: 0 0.5rem;
+  color: #0d6efd;
+  font-weight: 600;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    color: #adb5bd;
+}
+
+.input-field {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input-field:focus {
+    outline: none;
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+}
+
+
+.team-member-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.remove-member-btn, .add-member-btn {
+  background: transparent;
+  border: 1px solid #e9ecef;
+  color: #495057;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.remove-member-btn {
+  padding: 12px;
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+.remove-member-btn:hover {
+  background-color: rgba(255, 107, 107, 0.1);
+}
+.remove-member-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.add-member-btn {
+  padding: 10px;
+  margin-top: 0.5rem;
+}
+.add-member-btn:hover {
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+.register-button {
+  padding: 12px;
+  background-color: #0d6efd;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.register-button:hover:not(:disabled) {
+  background-color: #0b5ed7;
+  box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+}
+
+.registration-error {
+  color: #ff6b6b;
+  text-align: center;
+  margin-top: -1rem;
+}
+
+.spinner-icon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+
+
+
+@media (max-width: 768px) {
+  .registration-card {
+    padding: 2rem;
+  }
+
+  .registration-title {
+    font-size: 2rem;
+  }
+
+ 
+  .team-member-row {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name name"
+      "email button";
+    gap: 0.75rem;
+  }
+  
+  .team-member-row .input-wrapper:nth-child(1) {
+      grid-area: name;
+  }
+  .team-member-row .input-wrapper:nth-child(2) {
+      grid-area: email;
+  }
+  .team-member-row .remove-member-btn {
+      grid-area: button;
+  }
+}
+
+
+@media (max-width: 480px) {
+  .registration-page-section {
+    padding: 4rem 1rem 2rem;
+  }
+
+  .registration-card {
+    padding: 1.5rem;
+  }
+
+  .registration-title {
+    font-size: 1.75rem;
+  }
+
+  .registration-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .form-fieldset {
+    padding: 1rem;
+  }
+
+ 
+  .team-member-row {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "name"
+      "email"
+      "button";
+  }
+
+ 
+  .remove-member-btn {
+    width: fit-content;
+    justify-self: end;
+    padding: 8px 12px;
+  }
+
+  .register-button {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+}

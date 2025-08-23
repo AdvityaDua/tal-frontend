@@ -2,24 +2,25 @@ import { useState } from "react"
 import { Outlet } from "react-router-dom"
 import Sidebar from "./Sidebar"
 import Navbar from "./Navbar"
+import './AdminDashboard.css'
 
 export default function AdminDashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-50 to-blue-50">
-      <div className="flex">
-        <div className="lg:w-64">
+    <div className="admin-dashboard-layout">
+      <div className="admin-dashboard-container">
+        <div className="admin-sidebar-container">
           <Sidebar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
         </div>
-        <div className="flex-1">
-          <div className="flex flex-col">
-            <div className="flex-1">
+        <div className="admin-main-content">
+          <div className="admin-content-wrapper">
+            <div className="admin-navbar-container">
               <Navbar sidebarOpen={sidebarOpen} setSidebarOpen={setSidebarOpen} />
             </div>
-            <div className="flex-1">
-              <div className="px-4 lg:px-8">
-                <div className="max-w-7xl mb-4 h-full">
+            <div className="admin-page-content">
+              <div className="admin-page-content-inner">
+                <div className="admin-content-max-width">
                   <Outlet />
                 </div>
               </div>
