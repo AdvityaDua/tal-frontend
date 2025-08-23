@@ -175,6 +175,9 @@ export default function UserDashboard() {
             </div>
               :
               <>
+                {notifications.length === 0 && (
+                  <div className="p-6 text-gray-500 text-center">No notifications found.</div>
+                )}
                 {notifications.map((notification) => (
                   <div
                     key={notification.id}

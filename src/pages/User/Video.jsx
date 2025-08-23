@@ -12,11 +12,13 @@ function VideoPage() {
   const user = useSelector(selectUser)
   const dispatch = useDispatch()
   const [showFreezeModal, setShowFreezeModal] = useState(false)
+
   const handleSubmit = async (e) => {
     e.preventDefault()
     if (videoLink.trim()) {
       try {
         const response = await updateVideoLink(videoLink)
+        console.log(response.data)
         if (response.data) {
           dispatch(updateVideoLinkInSlice({ video_link: videoLink }))
           setVideoLink("")
@@ -83,7 +85,7 @@ function VideoPage() {
               disabled={isLoading}
             >
               <Upload className="h-5 w-5" />
-              <span>Save Link</span>
+              <span>{isLoading ? "Saving..." : "Save Link"}</span>
             </button>
           </form>
         </div>
